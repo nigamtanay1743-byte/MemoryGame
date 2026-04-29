@@ -1,0 +1,250 @@
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== APP ===== */
+.app {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* ===== DARK MODE ===== */
+.dark {
+  background:
+    linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+    url("https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGRhcmt8ZW58MHx8MHx8fDA%3D");
+  background-size: cover;
+  background-position: center;
+  color: #373232;
+}
+
+/* ===== LIGHT MODE (FIXED 🔥) ===== */
+.light {
+  background:
+    linear-gradient(rgba(255,255,255,0.30), rgba(255,255,255,0.30)),
+    url("https://images.unsplash.com/photo-1506383631675-0b110111327b?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-size: cover;
+  background-position: center;
+  color: #0f172a;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 200px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* DARK SIDEBAR */
+.dark .sidebar {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+/* LIGHT SIDEBAR (glass effect) */
+.light .sidebar {
+  background: rgba(40, 34, 34, 0.65);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(0,0,0,0.05);
+}
+
+.sidebar h2 {
+  margin-bottom: 10px;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(135deg,#3b82f6,#2563eb);
+  color: white;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* ACTIVE LEVEL */
+.active {
+  background: linear-gradient(135deg,#22c55e,#16a34a);
+}
+
+/* ===== MAIN ===== */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.main h1 {
+  font-size: 2.4rem;
+  margin-bottom: 15px;
+}
+
+.main > button {
+  margin-bottom: 20px;
+}
+
+/* ===== GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 120px);
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* ===== CARD ===== */
+.card {
+  width: 120px;
+  height: 120px;
+  perspective: 1000px;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* FRONT */
+.front {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+/* BACK */
+.back {
+  backface-visibility: hidden;
+  cursor: pointer;
+}
+
+/* HOVER GLOW */
+.card:hover {
+  filter: drop-shadow(0 0 10px rgba(59,130,246,0.5));
+}
+
+/* ===== MATCH GLOW ===== */
+.matched {
+  animation: glow 0.5s;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 0 transparent; }
+  50% { box-shadow: 0 0 18px #22c55e; }
+  100% { box-shadow: 0 0 0 transparent; }
+}
+
+/* ===== TEXT ===== */
+.main p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-box {
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  background: white;
+  color: black;
+}
+
+.dark .modal-box {
+  background: #1e293b;
+  color: white;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .sidebar h2 {
+    width: 100%;
+    text-align: center;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 90px);
+    gap: 12px;
+  }
+
+  .card {
+    width: 90px;
+    height: 90px;
+  }
+
+  .main h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 480px) {
+
+  .grid {
+    grid-template-columns: repeat(2, 80px);
+  }
+
+  .card {
+    width: 80px;
+    height: 80px;
+  }
+
+  button {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+}
